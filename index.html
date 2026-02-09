@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reverse Coding Event</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f4f4f4;
+        text-align: center;
+    }
+    header {
+        background: #222;
+        color: white;
+        padding: 15px;
+    }
+    .college {
+        font-size: 18px;
+        margin-top: 5px;
+        color: #ddd;
+    }
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+        width: 80%;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    select, button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    button {
+        border: none;
+        background: #222;
+        color: white;
+    }
+    .timer {
+        font-size: 24px;
+        color: red;
+        margin: 10px;
+    }
+    .questions {
+        text-align: left;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body><header>
+    <h1>Reverse Coding Event</h1>
+    <div class="college">Your College Name</div>
+</header><div class="container">
+    <h2>Select Round</h2>
+    <button onclick="startRound(1)">Round 1</button>
+    <button onclick="startRound(2)">Round 2</button><br>
+
+<h2>Select Language</h2>
+<select id="language" onchange="loadQuestions()">
+    <option value="c">C</option>
+    <option value="cpp">C++</option>
+    <option value="java">Java</option>
+    <option value="python">Python</option>
+</select>
+
+<div class="timer" id="timer"></div>
+
+<div class="questions" id="questions"></div>
+
+</div><script>
+let timeLeft;
+let timerInterval;
+let currentRound = 1;
+
+// Auto start timer when page opens
+window.onload = () => {
+    startRound(1);
+};
+
+function startRound(round) {
+    clearInterval(timerInterval);
+    currentRound = round;
+
+    if (round === 1) {
+        timeLeft = 300; // 5 mins
+    } else {
+        timeLeft = 600; // 10 mins
+    }
+
+    loadQuestions();
+    startTimer();
+}
+
+function loadQuestions() {
+    const lang = document.getElementById("language").value;
+    const questionsDiv = document.getElementById("questions");
+
+    if (currentRound === 1) {
+        questionsDiv.innerHTML = `
+            <h3>Round 1 - ${lang.toUpperCase()}</h3>
+            <ol>
+                <li>Find ASCII value of a given character in ${lang.toUpperCase()}.</li>
+                <li>Print numbers from 1 to N using ${lang.toUpperCase()}.</li>
+                <li>Check whether a number is palindrome in ${lang.toUpperCase()}.</li>
+            </ol>
+        `;
+    } else {
+        questionsDiv.innerHTML = `
+            <h3>Round 2 - ${lang.toUpperCase()}</h3>
+            <ol>
+                <li>Reverse a given string using ${lang.toUpperCase()}.</li>
+                <li>Print diamond star pattern using ${lang.toUpperCase()}.</li>
+            </ol>
+        `;
+    }
+}
+
+function startTimer() {
+    const timerDisplay = document.getElementById("timer");
+
+    timerInterval = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        timerDisplay.textContent = Time Left: ${minutes}:${seconds < 10 ? '0' : ''}${seconds};
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert("Time's up!");
+        }
+
+        timeLeft--;
+    }, 1000);
+}
+</script></body>
+</html>
